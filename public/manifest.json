@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "PyPath — Interactive Python Mastery",
+  "short_name": "PyPath",
+  "description": "Interactive Python 3 learning and mastery platform with 8 beginner-to-proficient modules, live Pyodide WebAssembly Python execution, SM-2 spaced repetition, and bilingual AI Tutor.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#007AFF",
+  "background_color": "#F2F2F7",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

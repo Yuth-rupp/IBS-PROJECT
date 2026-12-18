@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Noto Sans Khmer", system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Khmer", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", "Noto Sans Khmer", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ios-bg: #F2F2F7;
+    --ios-card: #FFFFFF;
+    --ios-tertiary: #E5E5EA;
+    --ios-separator: rgba(60, 60, 67, 0.16);
+    --ios-label: #000000;
+    --ios-secondary-label: #6E6E73;
+    --ios-blue: #007AFF;
+    --ios-indigo: #5856D6;
+    --ios-green: #34C759;
+    --ios-orange: #FF9500;
+    --ios-red: #FF3B30;
+  }
+
+  .dark {
+    --ios-bg: #000000;
+    --ios-card: #1C1C1E;
+    --ios-tertiary: #2C2C2E;
+    --ios-separator: rgba(84, 84, 88, 0.45);
+    --ios-label: #FFFFFF;
+    --ios-secondary-label: #98989D;
+    --ios-blue: #0A84FF;
+    --ios-indigo: #5E5CE6;
+    --ios-green: #30D158;
+    --ios-orange: #FF9F0A;
+    --ios-red: #FF453A;
+  }
+
+  /* Fixed App-Shell viewport lock: stops iOS Safari rubber-band bounce & wobble */
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--ios-bg);
+    color: var(--ios-label);
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Eliminate accidental double-tap zoom jumps on interactive controls */
+  button,
+  a,
+  [role="button"],
+  label {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iPhone Safari auto-zoom when focusing inputs/textareas/selects */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Single dedicated inner vertical scroll container inside fixed app-shell */
+.app-scroll-main {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Lock background scroll cleanly whenever any iOS Sheet or Modal is open */
+body.sheet-scroll-locked .app-scroll-main {
+  overflow-y: hidden !important;
+  touch-action: none !important;
+}
+
+/* Confine horizontal scroll strictly to code blocks, DataFrames, and pill strips */
+.h-scroll-contain,
+.code-scroll,
+.no-scrollbar {
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+.khmer-text {
+  font-family: "Noto Sans Khmer", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.85;
+}
+
+@keyframes pyodide-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.runtime-shimmer {
+  background-size: 200% 100%;
+  animation: pyodide-shimmer 1.8s linear infinite;
+}
+
+/* iOS Liquid Glass surfaces */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 24px -8px rgba(0, 0, 0, 0.12),
+    0 2px 6px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .liquid-glass {
+  background: rgba(28, 28, 30, 0.82);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 10px 28px -8px rgba(0, 0, 0, 0.6),
+    0 2px 8px -2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.liquid-glass-header {
+  background: rgba(242, 242, 247, 0.88);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  border-bottom: 0.5px solid rgba(60, 60, 67, 0.16);
+}
+
+.dark .liquid-glass-header {
+  background: rgba(0, 0, 0, 0.88);
+  border-bottom: 0.5px solid rgba(84, 84, 88, 0.45);
+}
+
+.ios-card {
+  background-color: var(--ios-card);
+  border-radius: 20px;
+  border: 0.5px solid rgba(60, 60, 67, 0.1);
+  max-width: 100%;
+}
+
+.dark .ios-card {
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.ios-hairline {
+  border-color: var(--ios-separator);
+}
+
+.ios-press {
+  transition: transform 0.14s ease-out, background-color 0.14s ease-out, opacity 0.14s ease-out;
+}
+.ios-press:active {
+  transform: scale(0.985);
+}
+
+/* Safe area helpers */
+.pt-safe {
+  padding-top: max(0.35rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pb-safe-tabbar {
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+}
+
+/* 3D Flashcard flip utilities */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.ios-spring-flip {
+  transition: transform 0.34s ease-out;
+}
+
+/* Subtle celebration confetti */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-12px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(160px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  animation: confetti-fall 1.6s ease-out forwards;
+}
+
+@keyframes sheet-slide-up {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-ios-sheet {
+  animation: sheet-slide-up 0.15s ease-out forwards;
+}
+
+/* Calm / Reduced Motion mode (ON by default for rock-steady mobile comfort) */
+.calm-motion .animate-ios-sheet {
+  animation: none !important;
+}
+
+.calm-motion .ios-press:active {
+  transform: none;
+  opacity: 0.82;
+}
+
+.calm-motion .ios-spring-flip {
+  transition: transform 0.15s ease-out;
+}
+
+.calm-motion .confetti-piece {
+  animation: none !important;
+  opacity: 0;
+}
+
+/* Hide scrollbars cleanly for horizontal iOS filter pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle horizontal scrollbar for code blocks */
+.code-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.35);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean PDF / Print styling for Exam Morning Cram Sheet */
+@media print {
+  html,
+  body,
+  #root {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  body.printing-cram-sheet .no-print {
+    display: none !important;
+  }
+  body.printing-cram-sheet .cram-print-surface {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

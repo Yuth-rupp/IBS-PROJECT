@@ -1,0 +1,210 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "30290413-9c49-4e1e-8ffc-ac77d5951043",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# If statement:\n",
+    "a = 33\n",
+    "b = 200\n",
+    "if b > a:\n",
+    "    print(\"b is greater than a\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "88532391-a3ed-4c5b-a829-ae5ebf06608c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# The elif keyword is Python's way of saying \"if the previous conditions were not true, then try this condition\".\n",
+    "a = 33\n",
+    "b = 33\n",
+    "if b > a:\n",
+    "  print(\"b is greater than a\")\n",
+    "elif a == b: #elif <- elseif\n",
+    "  print(\"a and b are equal\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "01acf19a-60c0-4c9f-a72f-c204fc6a90f6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# The else keyword catches anything which isn't caught by the preceding conditions.\n",
+    "a = 200\n",
+    "b = 33\n",
+    "if b > a:\n",
+    "  print(\"b is greater than a\")\n",
+    "elif a == b:\n",
+    "  print(\"a and b are equal\")\n",
+    "else:\n",
+    "  print(\"a is greater than b\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c6cb6942-2033-46a5-8681-b3b9a5d89414",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# You can also have an else without the elif:\n",
+    "a = 234\n",
+    "b = 56\n",
+    "if b > a:\n",
+    "  print(\"So\")\n",
+    "  print(\"b is greater than a\")\n",
+    "else:\n",
+    "  print(\"b is not greater than a\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9ba3158d-6f42-4707-9809-85017a693743",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Short Hand If\n",
+    "if a > b: print(\"a is greater than b\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "766342ed-ff76-4e19-89ad-e8791b12526a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Short Hand If ... Else\n",
+    "print(\"A\") if a > b else print(\"B\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "688d2806-31e1-453d-a1f3-76c3fbdf35bc",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Long form:\n",
+    "if a > b:\n",
+    "    print(\"A\")\n",
+    "else:\n",
+    "    print(\"B\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8909ec9e-69e9-4a93-b547-83849de7c477",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Nested If\n",
+    "## You can have if statements inside if statements, this is called nested if statements.\n",
+    "x = 41\n",
+    "if x > 10:\n",
+    "  print(\"Above ten,\")\n",
+    "  if x > 20:\n",
+    "    print(\"and also above 20!\")\n",
+    "  else:\n",
+    "    print(\"but not above 20.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b9b32ee6-ec69-49a9-83e5-04b057394601",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# The pass Statement\n",
+    "## if statements cannot be empty, but if you for some reason have an if statement with no content, \n",
+    "## put in the pass statement to avoid getting an error.\n",
+    "a = 12\n",
+    "b = 345\n",
+    "if b < a:\n",
+    "    pass # Do nothing\n",
+    "else:\n",
+    "    print('Do something')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "711eab8c-1b3b-4569-965c-bc935d1a52b7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Example: Transaction analysis\n",
+    "# if, elif, else, pass\n",
+    "txn = {\n",
+    "    'amount': 3_000,\n",
+    "    'country': 'kh'\n",
+    "}\n",
+    "decision = 'pass'"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "145d7fbd-e293-4383-88e9-af5cd7c7fccb",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "print(f\"Country: {txn['country']}\")\n",
+    "if txn['country'] == 'kh':\n",
+    "    amount = txn['amount']\n",
+    "    if amount > 10_000:\n",
+    "        decision = 'need_manager_approval'\n",
+    "    elif amount > 5_000:\n",
+    "        decision = 'need_id_verification'\n",
+    "    elif amount > 1000:\n",
+    "        decision = 'OK'\n",
+    "    else:\n",
+    "        pass\n",
+    "else:\n",
+    "    decision = 'block_txn'\n",
+    "\n",
+    "print(f\"Decision: {decision}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c082d8c3-dd2f-41cf-900d-fbaa66e80e1d",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "anaconda-panel-2023.05-py310",
+   "language": "python",
+   "name": "conda-env-anaconda-panel-2023.05-py310-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

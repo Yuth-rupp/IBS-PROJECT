@@ -1,0 +1,698 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "93de3d13-616c-49b7-bf64-5025e9366e1e",
+   "metadata": {},
+   "source": [
+    "# Variables\r\n",
+    "Variables are containers for storing data values."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "85bed773-85a9-463b-9bf7-f7f8485e2043",
+   "metadata": {},
+   "source": [
+    "## Creating Variables\n",
+    "A variable is created the moment you first assign a value to it."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "4e6b9ac8-5dca-4ac9-a6a9-b220f647bbf4",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "5\n",
+      "John\n"
+     ]
+    }
+   ],
+   "source": [
+    "x = 5\n",
+    "y = \"John\"\n",
+    "print(x)\n",
+    "print(y)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "c6f9f953-d9c7-4d7f-be44-40879f5474f5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "5\n",
+      "John\n"
+     ]
+    }
+   ],
+   "source": [
+    "# You could give your variables more descriptive names:\n",
+    "number_of_guest = 5\n",
+    "guest_name = \"John\"\n",
+    "print(number_of_guest)\n",
+    "print(guest_name)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "83d928b6-aa63-42df-b4d8-109dbd61241f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Vouchlang\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Variables do not need to be declared with any particular type, \n",
+    "# and can even change type after they have been set.\n",
+    "x = 4       # x is of type int\n",
+    "x = \"Vouchlang\" # x is now of type str\n",
+    "print(x)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2bd92be4-ce72-4db2-8f41-f2e9090e0bab",
+   "metadata": {},
+   "source": [
+    "## Casting\n",
+    "If you want to specify the data type of a variable, this can be done with casting.\r\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "859fe322-8abf-43d1-8e73-4d9bd0207e2d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "x = str(3)    # x will be '3'\n",
+    "y = int(3)    # y will be 3\n",
+    "z = float(3)  # z will be 3.0"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "12d7a0c2-65f0-4e5a-b930-f20d9d56c967",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "'3'"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "x"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "b6a91678-c589-468d-bfd2-aeb712c1a326",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "3"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "y"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "d1de0315-6e03-4705-9fe2-44b1ff4833e5",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "3.0"
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "z"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "bd9c114f-93f8-41b5-af7c-cd40a8f5b038",
+   "metadata": {},
+   "source": [
+    "## Get the Type\n",
+    "You can get the data type of a variable with the type() function."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "58c494a0-bfc1-4be6-9daf-8f6531d7c948",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "<class 'int'>\n",
+      "<class 'str'>\n"
+     ]
+    }
+   ],
+   "source": [
+    "age = 39\n",
+    "country = \"Cambodia\"\n",
+    "print(type(age))\n",
+    "print(type(country))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "565a9502-93df-4d37-afb3-f310c4fe6762",
+   "metadata": {},
+   "source": [
+    "## Single or Double Quotes?\n",
+    "String variables can be declared either by using single or double quotes:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "c3c8dace-0b14-4367-a3fb-a3ee849c892f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "name = \"John\"\n",
+    "# is the same as\n",
+    "Name = 'Sodaly'"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "10512c68-c75e-47de-837e-e6977c4f43e8",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "'Sodaly'"
+      ]
+     },
+     "execution_count": 14,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "Name"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "73e3caf6-c8c0-4888-a6a4-3f3ea4f91381",
+   "metadata": {},
+   "source": [
+    "## Case-Sensitive\r\n",
+    "Variable names are case-sensitive."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "27f53287-e337-4af5-bb57-02157929ddf9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "a = 4\n",
+    "A = \"Dara\"\n",
+    "# A will not overwrite a"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f15e3e08-0c51-4f72-9748-18f54c26e1b3",
+   "metadata": {},
+   "source": [
+    "## Variable Names\n",
+    "A variable can have a short name (like x and y) or a more descriptive name (age, carname, total_volume).\n",
+    "\n",
+    "### Rules for Python variables:\n",
+    "\n",
+    "A variable name must start with a letter or the underscore character\n",
+    "A variable name cannot start with a number\n",
+    "A variable name can only contain alpha-numeric characters and underscores (A-z, 0-9, and _ )\n",
+    "Variable names are case-sensitive (age, Age and AGE are three different variables)\n",
+    "A variable name cannot be any of the Python keywords.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "7782ebd9-a021-4891-851b-5bce9802ad96",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Legal variable names:\n",
+    "myvar = \"John\"\n",
+    "my_var = \"John\"\n",
+    "_my_var = \"John\"\n",
+    "myVar = \"John\"\n",
+    "MYVAR = \"John\"\n",
+    "myvar2 = \"John\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "6d06c07d-cc4e-48ed-9439-1198c25c488a",
+   "metadata": {},
+   "outputs": [
+    {
+     "ename": "SyntaxError",
+     "evalue": "invalid decimal literal (1350214769.py, line 2)",
+     "output_type": "error",
+     "traceback": [
+      "\u001b[0;36m  Cell \u001b[0;32mIn[9], line 2\u001b[0;36m\u001b[0m\n\u001b[0;31m    2myvar = \"John\"\u001b[0m\n\u001b[0m    ^\u001b[0m\n\u001b[0;31mSyntaxError\u001b[0m\u001b[0;31m:\u001b[0m invalid decimal literal\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Illegal variable names:\n",
+    "2myvar = \"John\"\n",
+    "my-var = \"John\"\n",
+    "my var = \"John\""
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "eb05991d-a9f9-4485-91b3-53d7d0a23c13",
+   "metadata": {},
+   "source": [
+    "## Multi Words Variable Names\n",
+    "Variable names with more than one word can be difficult to read.\n",
+    "\n",
+    "There are several techniques you can use to make them more readable:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2df8b7d5-9a61-4730-80db-df6a1fb312fc",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Camel Case\n",
+    "# Each word, except the first, starts with a capital letter:\n",
+    "guestName = \"John\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4b278d6e-c6c6-40e1-a2b1-2339b49c14a5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Pascal Case\n",
+    "# Each word starts with a capital letter:\n",
+    "GuestName = \"John\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9887e42a-0a92-467c-b096-fa3341674455",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Snake Case\n",
+    "# Each word is separated by an underscore character:\n",
+    "guest_name = \"John\""
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "de22f0cb-36af-49fc-9cd3-464106f1d953",
+   "metadata": {},
+   "source": [
+    "## Many Values to Multiple Variables\n",
+    "Python allows you to assign values to multiple variables in one line:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "edd77a56-e8a6-477c-8816-918a46b1f359",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Orange\n",
+      "Banana\n",
+      "Cherry\n",
+      "Orange Banana Cherry\n"
+     ]
+    }
+   ],
+   "source": [
+    "x, y, z = \"Orange\", \"Banana\", \"Cherry\"\n",
+    "print(x)\n",
+    "print(y)\n",
+    "print(z)\n",
+    "print(x, y, z)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "37abcc97-365c-4825-8d6c-b29301c44745",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Note: Make sure the number of variables matches the number of values, or else you will get an error."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "652ffbfa-d893-4e20-bd0b-1bf9ff09e1bd",
+   "metadata": {},
+   "source": [
+    "## One Value to Multiple Variables\n",
+    "And you can assign the same value to multiple variables in one line:\r\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "e325af4e-5b2e-4465-861b-db9bc465b4ea",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Orange\n",
+      "Orange\n",
+      "Orange\n"
+     ]
+    }
+   ],
+   "source": [
+    "x = y = z = \"Orange\"\n",
+    "print(x)\n",
+    "print(y)\n",
+    "print(z)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d7545aec-cc0b-47e4-9570-42614ce5ff3a",
+   "metadata": {},
+   "source": [
+    "## Output Variables\n",
+    "The Python print() function is often used to output variables.\r\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "a9fe6c04-8761-4b30-8d32-8aae52f6c815",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "You are very beautiful!\n"
+     ]
+    }
+   ],
+   "source": [
+    "x = \"You are very beautiful!\"\n",
+    "print(x)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "19fdd39a-130a-4295-baec-213a507e2ab4",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python is awesome\n"
+     ]
+    }
+   ],
+   "source": [
+    "# In the print() function, you output multiple variables, separated by a comma:\n",
+    "x = \"Python\"\n",
+    "y = \"is\"\n",
+    "z = \"awesome\"\n",
+    "print(x, y, z)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "6453b9df-8a9b-4429-a392-9e3e977e5390",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python is awesome\n"
+     ]
+    }
+   ],
+   "source": [
+    "# You can also use the + operator to output multiple variables:\n",
+    "x = \"Python \"\n",
+    "y = \"is \"\n",
+    "z = \"awesome\"\n",
+    "#output = x+y+z\n",
+    "#print(output)\n",
+    "print(x + y + z)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "89788b03-05bc-42f1-aec6-c65bb1c738d0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Notice the space character after \"Python \" and \"is \", \n",
+    "# without them the result would be \"Pythonisawesome\"."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "01688de4-09af-4f97-b910-abbb8335aa3c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "25\n"
+     ]
+    }
+   ],
+   "source": [
+    "# For numbers, the + character works as a mathematical operator:\n",
+    "x = 15\n",
+    "y = 10\n",
+    "print(x + y)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "a643cd4c-e7ab-4d3d-ad08-3820a3d53992",
+   "metadata": {},
+   "outputs": [
+    {
+     "ename": "TypeError",
+     "evalue": "unsupported operand type(s) for +: 'int' and 'str'",
+     "output_type": "error",
+     "traceback": [
+      "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+      "\u001b[0;31mTypeError\u001b[0m                                 Traceback (most recent call last)",
+      "Cell \u001b[0;32mIn[22], line 3\u001b[0m\n\u001b[1;32m      1\u001b[0m x \u001b[38;5;241m=\u001b[39m \u001b[38;5;241m5\u001b[39m\n\u001b[1;32m      2\u001b[0m y \u001b[38;5;241m=\u001b[39m \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mJohn\u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[0;32m----> 3\u001b[0m \u001b[38;5;28mprint\u001b[39m(x \u001b[38;5;241m+\u001b[39m y)\n",
+      "\u001b[0;31mTypeError\u001b[0m: unsupported operand type(s) for +: 'int' and 'str'"
+     ]
+    }
+   ],
+   "source": [
+    "x = 5\n",
+    "y = \"John\"\n",
+    "print(x + y)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "id": "8d0fa3ae-80b2-4ea6-8458-6ba58fbf469b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "5 John\n"
+     ]
+    }
+   ],
+   "source": [
+    "x = 5\n",
+    "y = \"John\"\n",
+    "print(x, y)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "28636536-9303-41b4-a372-f2fcf0f02ca4",
+   "metadata": {},
+   "source": [
+    "## Global Variables\n",
+    "Variables that are created outside of a function (as in all of the examples previously) are known as global variables.\r",
+    "\r\n",
+    "Global variables can be used by everyone, both inside of functions and outside."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "id": "42af8ae8-9dbc-472a-8af7-7dfa2e9b3bcc",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python is awesome\n"
+     ]
+    }
+   ],
+   "source": [
+    "x = \"awesome\"\n",
+    "\n",
+    "def myfunc():\n",
+    "  print(\"Python is \" + x)\n",
+    "\n",
+    "myfunc()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "846e2c10-50c6-4b56-9195-b4d8fd11b0f7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# If you create a variable with the same name inside a function, this variable will be local, \n",
+    "# and can only be used inside the function. The global variable with the same name will remain as it was, \n",
+    "# global and with the original value."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 31,
+   "id": "0ebd823c-7a88-45a0-97d1-4eb1bcd0546e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python is fantastic\n",
+      "Python is awesome\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Create a variable inside a function, with the same name as the global variable\n",
+    "x = \"awesome\" ## global variable\n",
+    "\n",
+    "def myfunc():\n",
+    "  x = \"fantastic\" ## local variable\n",
+    "  print(\"Python is \" + x)\n",
+    "\n",
+    "myfunc()\n",
+    "\n",
+    "print(\"Python is \" + x)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7702855a-6b6d-4523-89c6-baa877916700",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "anaconda-panel-2023.05-py310",
+   "language": "python",
+   "name": "conda-env-anaconda-panel-2023.05-py310-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

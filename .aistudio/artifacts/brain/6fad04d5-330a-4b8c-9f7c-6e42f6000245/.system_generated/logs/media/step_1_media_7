@@ -1,0 +1,815 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "bd91bfba-816c-4fb8-89a4-fb0c40b6003d",
+   "metadata": {},
+   "source": [
+    "# List\n",
+    "Lists are used to store multiple items in a single variable. Lists are one of 4 built-in data types in Python used to store collections of data, the other 3 are `Tuple`, `Set`, and `Dictionary`, all with different qualities and usage.\n",
+    "\n",
+    "Lists are created using square brackets:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "fe208b9b-67f8-4615-8de3-01bccf2cbf65",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fruits = [\"apple\", \"banana\", \"cherry\", \"apple\"]"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "30749342-27e6-4413-973b-5a6d002e3036",
+   "metadata": {},
+   "source": [
+    "List items are `ordered`, `changeable`, and `allow duplicate` values."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5ce47733-746b-4f8f-bff5-46d8dd28c0d0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# List items are indexed, the first item has index [0], the second item has index [1] etc.\n",
+    "print(fruits[2]) # Remember: index start from zero"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "983635f5-6d5f-4a86-924b-886cf0d30cf6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Negative Indexing\n",
+    "# Negative indexing means start from the end\n",
+    "# -1 refers to the last item, -2 refers to the second last item etc.\n",
+    "fruits[-2]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1771c434-e928-42bc-8ea6-06730c399ead",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Ordered\n",
+    "# When we say that lists are ordered, it means that the items have a defined order, and that order will not change.\n",
+    "# If you add new items to a list, the new items will be placed at the end of the list.\n",
+    "# Note: There are some list methods that will change the order, but in general: the order of the items will not change."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d6d1388d-e53b-492e-8eb0-bba2665581d4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Changeable\n",
+    "# The list is changeable, meaning that we can change, add, and remove items in a list after it has been created."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d85b6f3c-4598-4a50-a984-18bbc1ceacc1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Allow Duplicates\n",
+    "# Since lists are indexed, lists can have items with the same value:\n",
+    "shopping_list = [\"apple\", \"banana\", \"cherry\", \"apple\", \"cherry\"]\n",
+    "shopping_list"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "faa07e08-99c7-4a76-954e-353e732ee230",
+   "metadata": {},
+   "source": [
+    "### Change Item Value\n",
+    "To change the value of a specific item, refer to the `index` number:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4ff2c543-3d39-43d5-8dee-3d6d1085db9e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Change from cherry (index:2) to carrot:\n",
+    "shopping_list[2] = \"carrot\"\n",
+    "shopping_list"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4f33bdff-b33b-4bb5-a094-e9c65ba28e36",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# List Length\n",
+    "# To determine how many items a list has, use the len() function:\n",
+    "len(shopping_list)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "153d735c-6b18-44c2-a793-100f44a04094",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# List items can be of any data type:\n",
+    "\n",
+    "# String, int and boolean data types:\n",
+    "str_list = [\"apple\", \"banana\", \"cherry\"]\n",
+    "int_list = [1, 5, 7, 9, 3]\n",
+    "bool_list = [True, False, False]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1cc2e9f9-69bf-4e1e-b714-3350381c0e47",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# A list can contain different data types:\n",
+    "\n",
+    "# A list with strings, integers and boolean values:\n",
+    "ibs_list = [\"abc\", 34, True, 40, \"male\"]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d03857dc-d443-4a4e-9dc7-493f3e59827e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "## Range of Indexes\n",
+    "# You can specify a range of indexes by specifying where to start and where to end the range.\n",
+    "# When specifying a range, the return value will be a new list with the specified items.\n",
+    "khmer_fruits = [\"apple\", \"banana\", \"cherry\", \"orange\", \"kiwi\", \"melon\", \"mango\"]\n",
+    "khmer_fruits[2:5]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "181e2b17-a507-42d4-a6dd-1b53d1f1682c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Note: The search will start at index 2 (included) and end at index 5 (not included)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "870b1305-7308-4012-9ef1-cb84eb9f3ebd",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# By leaving out the start value, the range will start at the first item:\n",
+    "khmer_fruits[:4]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "72b1e324-2bae-4cea-ac0b-021f38002dbe",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# By leaving out the end value, the range will go on to the end of the list:\n",
+    "khmer_fruits[3:]"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d1e3fc5c-e452-43e3-90a5-ff862284fc57",
+   "metadata": {},
+   "source": [
+    "### Check if Item Exists\n",
+    "To determine if a specified item is present in a list use the `in` keyword:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "57b6ff09-9798-4c2b-b872-58363f46b553",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fruit = 'papaya'\n",
+    "if fruit in khmer_fruits:\n",
+    "  print(f\"Yes, {fruit} is in the fruits list\")\n",
+    "else:\n",
+    "  print(\"No, it is not in the list!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d2fd8528-7c90-4446-a6de-867394b8cd0d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# To change the value of items within a specific range, define a list with the new values, \n",
+    "# and refer to the range of index numbers where you want to insert the new values:\n",
+    "print(khmer_fruits[3:6])\n",
+    "print(khmer_fruits)\n",
+    "khmer_fruits[3:6] = ['siemcheu']\n",
+    "print(khmer_fruits)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "df6a4a58-b089-4d3e-b162-926e39ce2c24",
+   "metadata": {},
+   "source": [
+    "### Insert Items\n",
+    "To insert a new list item, without replacing any of the existing values, we can use the `insert()` method.\n",
+    "\n",
+    "The `insert()` method inserts an item at the specified index:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "6189c401-5c85-48b1-bd9e-c21fab753946",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Insert \"grape\" as the third item:\n",
+    "print(khmer_fruits)\n",
+    "khmer_fruits.insert(2, \"grape\")\n",
+    "khmer_fruits"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2e03d9ee-61f2-4cd8-88dd-f61474ab497e",
+   "metadata": {},
+   "source": [
+    "### Append Items\n",
+    "To add an item to the end of the list, use the `append()` method:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0dc01622-0a45-49a9-8b79-64ef324c3146",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "print(khmer_fruits)\n",
+    "another_fruit = input(\"Fruit name: \")\n",
+    "khmer_fruits.append(another_fruit)\n",
+    "khmer_fruits"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "fd4d1659-576f-40b6-b7c2-1b978691834c",
+   "metadata": {},
+   "source": [
+    "### Extend List\n",
+    "To append elements from another list to the current list, use the `extend()` method."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7aee1aaa-1fe1-4020-9802-d7a9c6d664b6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fruits = [\"apple\", \"banana\", \"cherry\", \"grape\"]\n",
+    "tropical = [\"mango\", \"pineapple\", \"papaya\", \"orange\"]\n",
+    "fruits.extend(tropical)\n",
+    "fruits\n",
+    "# tropical.extend(fruits)\n",
+    "# print(tropical)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b3d7bda8-6a97-46a5-9cd6-0d5e443acdf5",
+   "metadata": {},
+   "source": [
+    "### Join Two Lists\n",
+    "There are several ways to join, or concatenate, two or more lists in Python.\n",
+    "\n",
+    "One of the easiest ways are by using the + operator."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d41785e1-9d4f-4186-a901-96060cd0f912",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "list1 = [\"a\", \"b\", \"c\"]\n",
+    "list2 = [1, 2, 3]\n",
+    "\n",
+    "list3 = list1 + list2\n",
+    "print(list3)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "68222b66-dd40-47ce-86ec-643e164eafda",
+   "metadata": {},
+   "source": [
+    "### Remove Specified Item\n",
+    "The `remove()` method removes the specified item."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "deb95207-280b-47ef-b6b2-53a2eae561d6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "print(fruits)\n",
+    "fruits.remove('orange')\n",
+    "fruits"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8db2a8fd-41db-4a70-933f-35205ab5a5f2",
+   "metadata": {},
+   "source": [
+    "### Remove Specified Index\n",
+    "The `pop()` method removes the specified index."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e99a6938-c414-413d-ae56-a9e74c4213cb",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Remove the second item (index:1):\n",
+    "print(fruits)\n",
+    "fruits.pop(1)\n",
+    "fruits"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "528e29b3-6050-4185-8905-5d664bd2f384",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# If you do not specify the index, the pop() method removes the last item.\n",
+    "print(fruits)\n",
+    "fruits.pop()\n",
+    "fruits"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2745fbfa-b4d6-4b33-8932-2c57f54f4c45",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# The del keyword also removes the specified index:\n",
+    "del fruits[0]\n",
+    "fruits"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "319e4775-ab27-4552-9911-c850d1e848c8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# The del keyword can also delete the list completely.\n",
+    "del fruits\n",
+    "fruits # not defined"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7c2dd5fa-4abd-4457-af80-a8255ea97598",
+   "metadata": {},
+   "source": [
+    "### Clear the List\n",
+    "The `clear()` method empties the list.\n",
+    "\n",
+    "The list still remains, but it has no content."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "53184de2-9d74-4cb0-bf65-ee65244cb41e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cities = [\"Phnom Penh\", \"Prey Veng\", \"Takeo\", \"Keb\"]\n",
+    "cities.clear()\n",
+    "cities"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "29276160-4954-484c-8ff9-3ad45e278cfc",
+   "metadata": {},
+   "source": [
+    "### Loop Through a List\n",
+    "You can loop through the list items by using a `for` loop:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b36a2c27-a038-4f1d-8762-0c1183bb11d5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Print all items in the list, one by one:\n",
+    "fruits = [\"apple\", \"banana\", \"cherry\"]\n",
+    "n = 1\n",
+    "for i in fruits:\n",
+    "  print(f'{n} {i}')\n",
+    "  n += 1"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9aa506d6-1b76-4782-af8b-85bec9f1d1f0",
+   "metadata": {},
+   "source": [
+    "### List Comprehension\n",
+    "List comprehension offers a shorter syntax when you want to create a new list based on the values of an existing list.\n",
+    "\n",
+    "Example:\n",
+    "\n",
+    "Based on a list of fruits, you want a new list, containing only the fruits with the letter __\"a\"__ in the name.\n",
+    "\n",
+    "Without list comprehension you will have to write a `for` statement with a conditional test inside:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "21133dc9-a3db-405e-862b-4618bddcda9c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fruits = [\"apple\", \"banana\", \"cherry\", \"kiwi\", \"mango\"]\n",
+    "newlist = []\n",
+    "\n",
+    "for f in fruits:\n",
+    "  if \"a\" in f:\n",
+    "    newlist.append(f)\n",
+    "\n",
+    "print(newlist)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a1dd3d14-4180-4b5a-893a-493bd03987b5",
+   "metadata": {},
+   "source": [
+    "With list comprehension you can do all that with only one line of code:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "75359d54-9d61-4e2f-a287-77d454c69bba",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fruits = [\"apple\", \"banana\", \"cherry\", \"kiwi\", \"mango\"]\n",
+    "\n",
+    "newlist = [f*2 for f in fruits if len(f) > 4]\n",
+    "\n",
+    "print(newlist)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f2ce646c-8312-4b99-8e4a-97ff7d61d04a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "students = ['chanleaksmy', 'menghouy', 'zoly', 'bopha', 'devid', 'sodaly']\n",
+    "long_names = [s for s in students if len(s) > 5]\n",
+    "print(long_names)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "01f6dc82-a353-49ef-8fbb-b0f129ee38a0",
+   "metadata": {},
+   "source": [
+    "Syntax:\n",
+    "\n",
+    "`newlist = [expression for item in iterable if condition == True]`"
+   ]
+  },
+  {
+   "cell_type": "raw",
+   "id": "ec597778-970b-4cea-b5bb-cc7292fd8ff0",
+   "metadata": {},
+   "source": [
+    "The return value is a new list, leaving the old list unchanged."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "37011fac-6129-4c46-8b51-4b03c0163f36",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# e.g. Only accept items that are not \"apple\":\n",
+    "[x for x in fruits if x != \"apple\"]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5af77265-bd13-4cfd-8928-f80f3a2d6f27",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Set the values in the new list to upper case:\n",
+    "print(fruits)\n",
+    "[x.upper() for x in fruits if 'n' in x]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "74003cc5-b71f-4c8e-8780-20fd4bf6eab2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "## For group assignment:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "41f9cd6c-34bf-424a-9484-bccfde48f941",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# SUM of numbers\n",
+    "numbers = [12, 0, -5, 34, -21, 333, -111, 321, 16]\n",
+    "print(\"Total sum:\", sum(numbers))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "23347900-82da-492a-850b-4737dd570f23",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Count positives and negatives\n",
+    "positive_numbers = [n for n in numbers if n > 0]\n",
+    "positive_count = len(positive_numbers)\n",
+    "\n",
+    "negative_numbers = [n for n in numbers if n < 0]\n",
+    "negative_count = len(negative_numbers)\n",
+    "\n",
+    "print(\"Number of positive:\", positive_count)\n",
+    "print(\"Number of negative:\", negative_count)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c36975c2-0093-4a77-a2d9-7448c6d2ffe7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# List number greater than 100\n",
+    "large_num = [n for n in numbers if n > 100]\n",
+    "print(\"Large number:\", large_num)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bc739dfb-bc77-48e0-bcd0-17ad0a371003",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Largest positive\n",
+    "largest_plus = max([n for n in numbers if n > 0]) # max: maximum\n",
+    "print(\"Largest positive:\", largest_plus)\n",
+    "\n",
+    "# Smallest negative\n",
+    "smallest_minus = min([n for n in numbers if n < 0]) # min: minimum\n",
+    "print(\"Smallest negative:\", smallest_minus)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c0113395-5d9f-4434-9981-e79da872c73b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Create a new list of numbers above 50 (absolute value) |num|\n",
+    "big_nums = [n for n in numbers if abs(n) > 50]\n",
+    "print(\"Big number over 50:\", big_nums)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "87c03f69-e89c-41d5-86c4-481aed5e1c9b",
+   "metadata": {},
+   "source": [
+    "<hr>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "78548216-489f-4735-ac44-644af428fdbe",
+   "metadata": {},
+   "source": [
+    "## Expressions vs. Statements"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b1f54f3b-e79e-4dba-9164-3452b820ca0d",
+   "metadata": {},
+   "source": [
+    "### Expressions (Evaluates to a Value)\n",
+    "An expression is any combination of values, variables, operators, or function calls that Python can compute to produce a single result. If you can print it or assign it to a variable, it is an expression.\n",
+    "\n",
+    "#### Characteristics:\n",
+    "\n",
+    "1. It always returns a value.\n",
+    "\n",
+    "1. It can be reduced to a single output.\n",
+    "\n",
+    "1. It does not instruct Python to change the state of the program on its own."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1c21d9e0-c8f7-4759-b0ac-e28106bdaf2c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "5 + 3                  # Evaluates to 8\n",
+    "\"Hello \" + \"World\"     # Evaluates to \"Hello World\"\n",
+    "len([1, 2, 3])         # Evaluates to 3\n",
+    "# point == 10          # Evaluates to True or False"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "befa658a-d5fc-4e97-8c35-e356f5da8ae0",
+   "metadata": {},
+   "source": [
+    "## Statements (Performs an Action)\n",
+    "A statement is an instruction that the Python interpreter can execute. It represents a complete action or command. Statements do not evaluate to a value themselves; instead, they tell Python to do something, like create a variable, loop through data, or make a decision.\n",
+    "\n",
+    "### Characteristics:\n",
+    "\n",
+    "1. It performs an action or changes the program's state.\n",
+    "\n",
+    "1. It does not return a value (you cannot assign a standard statement to a variable).\n",
+    "\n",
+    "1. It often contains expressions inside of it."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "689e1075-0c47-4c70-813b-f56e9d41ed0e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "x = 10                 # Assignment statement (creates/updates a variable)\n",
+    "if x > 5:              # Conditional statement (controls the flow)\n",
+    "    print(f'Number: {x}')\n",
+    "\n",
+    "print('----------')\n",
+    "for i in range(3):     # Loop statement \n",
+    "    print(f\"Loop: {i}\")\n",
+    "# import math            # Import statement\n",
+    "# return x               # Return statement"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c85efdbf-523f-4043-8e9e-64c27a53964b",
+   "metadata": {},
+   "source": [
+    "<hr>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5e4a6250-3c38-4edd-abed-d4f4f8f35a0e",
+   "metadata": {},
+   "source": [
+    "## Operator Precedence Rules"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "3e95d172-24e7-4207-8774-697afac6b07e",
+   "metadata": {},
+   "source": [
+    "Python follows a strict set of **Operator Precedence** rules. When an expression contains multiple operators, Python evaluates them in a specific order—from highest precedence to lowest."
+   ]
+  },
+  {
+   "cell_type": "raw",
+   "id": "1a8fdd92-1ca7-4e8a-b29f-4b3f5d15548c",
+   "metadata": {},
+   "source": [
+    "1 (Highest)\n",
+    "    () ⇒ Parentheses (Grouping)\n",
+    "2\n",
+    "    ** ⇒ Exponentiation (Power)\n",
+    "3\n",
+    "    \"+x, -x, ~x\" ⇒ \"Unary plus, Unary minus, Bitwise NOT\"\n",
+    "4\n",
+    "    \"*, /, //, %\" ⇒ \"Multiplication, Division, Floor Division, Modulus\"\n",
+    "5\n",
+    "    \"+, -\" ⇒ \"Addition, Subtraction\"\n",
+    "6\n",
+    "    \"<<, >>\" ⇒ Bitwise Shifts\n",
+    "7\n",
+    "    & ⇒ Bitwise AND\n",
+    "8\n",
+    "    ^ ⇒ Bitwise XOR\n",
+    "9\n",
+    "    \"==, !=, >, >=, <, <=, is, is not, in, not in\" ⇒ \"Comparisons, Identity, Membership\"\n",
+    "10\n",
+    "    not ⇒ Boolean NOT\n",
+    "11\n",
+    "    and ⇒ Boolean AND\n",
+    "12\n",
+    "    or ⇒ Boolean OR\n",
+    "13 (Lowest)\n",
+    "    \"=, +=, -=, /=, etc.\" ⇒ Assignment Operators"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "09feca5f-6a28-4e31-9e0b-dffd50042cad",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "anaconda-panel-2023.05-py310",
+   "language": "python",
+   "name": "conda-env-anaconda-panel-2023.05-py310-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PyPrep IBS",
+  "description": "Mobile-first Python Midterm Exam Review app for IBS Group 2 with interactive micro-lessons, SM-2 spaced repetition flashcards, code tracing drills, and a timed midterm simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
