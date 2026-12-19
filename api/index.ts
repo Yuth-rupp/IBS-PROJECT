@@ -29,21 +29,31 @@ interface TutorRequestBody {
   };
 }
 
+interface TelegramMessage {
+  message_id?: number;
+  chat?: { id?: number; type?: string };
+  from?: { first_name?: string; username?: string };
+  text?: string;
+  caption?: string;
+  photo?: unknown[];
+  document?: {
+    file_id?: string;
+    file_name?: string;
+    file_size?: number;
+  };
+}
+
 interface TelegramUpdate {
   update_id?: number;
-  message?: {
-    message_id?: number;
-    chat?: { id?: number; type?: string };
-    from?: { first_name?: string };
-    text?: string;
-    caption?: string;
-    photo?: unknown[];
-    document?: {
-      file_id?: string;
-      file_name?: string;
-      file_size?: number;
-    };
-  };
+  message?: TelegramMessage;
+  edited_message?: TelegramMessage;
+}
+
+interface TelegramApiResponse<T = unknown> {
+  ok?: boolean;
+  result?: T;
+  description?: string;
+  error_code?: number;
 }
 
 function buildSystemInstruction(languageMode: "en-kh" | "en" | "kh"): string {
@@ -126,7 +136,9 @@ const DIRECT_FILE_URL_REGEX =
 function getTelegramBotToken(): string | null {
   const raw = (process.env.TELEGRAM_BOT_TOKEN || "")
     .trim()
-    .replace(/^['"]|['"]$/g, "");
+    .replace(/^['"]|['"]$/g, "")
+    .replace(/[\r\n\s]+/g, "")
+    .replace(/^bot(?=\d+:)/i, "");
   if (!raw || !TG_BOT_TOKEN_REGEX.test(raw)) return null;
   return raw;
 }
@@ -185,22 +197,41 @@ function resolvePublicAppBaseUrl(fallbackHost?: string): string {
   return "";
 }
 
-async function callTelegramApi(
+function parseTelegramUpdateBody(rawBody: unknown): TelegramUpdate {
+  if (!rawBody) return {};
+  if (typeof rawBody === "string") {
+    try {
+      return JSON.parse(rawBody) as TelegramUpdate;
+    } catch {
+      return {};
+    }
+  }
+  if (Buffer.isBuffer(rawBody)) {
+    try {
+      return JSON.parse(rawBody.toString("utf8")) as TelegramUpdate;
+    } catch {
+      return {};
+    }
+  }
+  if (typeof rawBody === "object") {
+    return rawBody as TelegramUpdate;
+  }
+  return {};
+}
+
+async function callTelegramApi<T = unknown>(
   botToken: string,
   method: string,
   body?: Record<string, unknown>,
   timeoutMs = 12_000,
-): Promise<{
-  ok?: boolean;
-  result?: unknown;
-  description?: string;
-  error_code?: number;
-} | null> {
+): Promise<TelegramApiResponse<T>> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  const url = `https://api.telegram.org/bot${botToken}/${method}`;
+
   try {
     const res = await fetch(
-      `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){botToken}/${method}`,
+      url,
       body
         ? {
             method: "POST",
@@ -210,14 +241,34 @@ async function callTelegramApi(
           }
         : { method: "GET", signal: controller.signal },
     );
-    return (await res.json()) as {
-      ok?: boolean;
-      result?: unknown;
-      description?: string;
-      error_code?: number;
-    };
-  } catch {
-    return null;
+
+    const rawText = await res.text();
+    let data: TelegramApiResponse<T>;
+    try {
+      data = JSON.parse(rawText) as TelegramApiResponse<T>;
+    } catch {
+      data = {
+        ok: false,
+        error_code: res.status,
+        description: rawText.slice(0, 300) || `HTTP ${res.status}`,
+      };
+    }
+
+    if (!res.ok || !data.ok) {
+      console.error("[telegram-api] API error:", {
+        method,
+        status: res.status,
+        error_code: data.error_code,
+        description: data.description,
+      });
+    }
+
+    return data;
+  } catch (err: unknown) {
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    const safeMsg = rawMsg.split(botToken).join("[REDACTED]");
+    console.error("[telegram-api] Request failed:", { method, error: safeMsg });
+    return { ok: false, description: safeMsg };
   } finally {
     clearTimeout(timeoutId);
   }
@@ -287,7 +338,7 @@ app.get("/api/get-tg-file", async (req, res) => {
 
   try {
     const metaRes = await fetch(
-      `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){botToken}/getFile?file_id=${encodeURIComponent(rawId)}`,
+      `https://api.telegram.org/bot${botToken}/getFile?file_id=${encodeURIComponent(rawId)}`,
       { signal: controller.signal },
     );
     if (!metaRes.ok) {
@@ -319,11 +370,9 @@ app.get("/api/get-tg-file", async (req, res) => {
     }
 
     if (declaredSize > MAX_TG_FILE_BYTES) {
-      res
-        .status(413)
-        .json({
-          error: "Telegram file exceeds the 12 MB mobile memory limit.",
-        });
+      res.status(413).json({
+        error: "Telegram file exceeds the 12 MB mobile memory limit.",
+      });
       return;
     }
 
@@ -332,7 +381,7 @@ app.get("/api/get-tg-file", async (req, res) => {
       .map((seg) => encodeURIComponent(seg))
       .join("/");
     const fileRes = await fetch(
-      `[https://api.telegram.org/file/bot$](https://api.telegram.org/file/bot$){botToken}/${encodedPath}`,
+      `https://api.telegram.org/file/bot${botToken}/${encodedPath}`,
       { signal: controller.signal },
     );
 
@@ -345,11 +394,9 @@ app.get("/api/get-tg-file", async (req, res) => {
 
     const buf = Buffer.from(await fileRes.arrayBuffer());
     if (buf.byteLength > MAX_TG_FILE_BYTES) {
-      res
-        .status(413)
-        .json({
-          error: "Telegram file exceeds the 12 MB mobile memory limit.",
-        });
+      res.status(413).json({
+        error: "Telegram file exceeds the 12 MB mobile memory limit.",
+      });
       return;
     }
 
@@ -377,21 +424,48 @@ app.get("/api/get-tg-file", async (req, res) => {
   }
 });
 
-app.get("/api/telegram/status", (_req, res) => {
-  const configured = Boolean(getTelegramBotToken());
+app.get("/api/telegram/status", async (req, res) => {
+  const botToken = getTelegramBotToken();
+  const fallbackHost =
+    req.get("x-forwarded-host") || req.get("host") || undefined;
+  const appBaseUrl = resolvePublicAppBaseUrl(fallbackHost);
+
+  if (!botToken) {
+    res.json({
+      configured: false,
+      tokenValid: false,
+      mode: "idle",
+      botUsername: null,
+      appBaseUrl: appBaseUrl || null,
+      statusMessage: "Missing or malformed TELEGRAM_BOT_TOKEN",
+    });
+    return;
+  }
+
+  const me = await callTelegramApi<{ id?: number; username?: string }>(
+    botToken,
+    "getMe",
+    undefined,
+    6_000,
+  );
+
+  const tokenValid = Boolean(me.ok && me.result?.username);
   res.json({
-    configured,
-    mode: configured ? "webhook" : "idle",
-    botUsername: null,
-    statusMessage: configured
-      ? "Ready (Vercel webhook mode)"
-      : "Missing TELEGRAM_BOT_TOKEN",
+    configured: true,
+    tokenValid,
+    mode: tokenValid ? "webhook" : "error",
+    botUsername: me.result?.username ?? null,
+    appBaseUrl: appBaseUrl || null,
+    statusMessage: tokenValid
+      ? `Connected as @${me.result?.username} (Vercel webhook mode)`
+      : `Telegram rejected token: ${me.description || "unknown error"}`,
   });
 });
 
 app.post("/api/telegram-webhook", async (req, res) => {
   const botToken = getTelegramBotToken();
   if (!botToken) {
+    console.error("[telegram-webhook] Missing or invalid TELEGRAM_BOT_TOKEN");
     res.status(503).json({ error: "TELEGRAM_BOT_TOKEN is not configured." });
     return;
   }
@@ -402,16 +476,21 @@ app.post("/api/telegram-webhook", async (req, res) => {
     const a = Buffer.from(provided);
     const b = Buffer.from(webhookSecret);
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      console.warn("[telegram-webhook] Secret token mismatch");
       res.status(401).json({ error: "Unauthorized webhook request." });
       return;
     }
   }
 
-  const update = (req.body || {}) as TelegramUpdate;
-  const message = update.message;
+  const update = parseTelegramUpdateBody(req.body);
+  const message = update.message || update.edited_message;
   const chatId = message?.chat?.id;
   if (typeof chatId !== "number" || !Number.isSafeInteger(chatId)) {
-    res.json({ ok: true });
+    console.warn("[telegram-webhook] Ignored update without valid chat.id", {
+      update_id: update.update_id ?? null,
+      bodyType: typeof req.body,
+    });
+    res.json({ ok: true, delivered: false, reason: "no_chat_id" });
     return;
   }
 
@@ -420,25 +499,73 @@ app.post("/api/telegram-webhook", async (req, res) => {
   const baseUrl = resolvePublicAppBaseUrl(fallbackHost);
   const hasHttpsButtonBase = /^https:\/\//i.test(baseUrl);
 
+  console.log("[telegram-webhook] Incoming message", {
+    update_id: update.update_id ?? null,
+    chatId,
+    hasDocument: Boolean(message?.document?.file_id),
+    textLength: (message?.text || message?.caption || "").length,
+    baseUrl: baseUrl || "(empty)",
+  });
+
   const sendReply = async (
     text: string,
     buttonLabel?: string,
     buttonUrl?: string,
-  ) => {
+  ): Promise<{ ok: boolean; error?: string }> => {
     const payload: Record<string, unknown> = {
       chat_id: chatId,
       text: text.slice(0, 4000),
     };
-    if (buttonLabel && buttonUrl && /^https:\/\//i.test(buttonUrl)) {
+    const attachButton = Boolean(
+      buttonLabel && buttonUrl && /^https:\/\//i.test(buttonUrl),
+    );
+    if (attachButton) {
       payload.reply_markup = {
         inline_keyboard: [[{ text: buttonLabel, url: buttonUrl }]],
       };
     }
-    await callTelegramApi(botToken, "sendMessage", payload);
+
+    const firstAttempt = await callTelegramApi(
+      botToken,
+      "sendMessage",
+      payload,
+    );
+    if (firstAttempt.ok) {
+      return { ok: true };
+    }
+
+    if (attachButton) {
+      console.warn(
+        "[telegram-webhook] Retrying sendMessage without inline button",
+        { error: firstAttempt.description },
+      );
+      const fallbackText = buttonUrl
+        ? `${text}\n\n${buttonUrl}`.slice(0, 4000)
+        : text.slice(0, 4000);
+      const retry = await callTelegramApi(botToken, "sendMessage", {
+        chat_id: chatId,
+        text: fallbackText,
+      });
+      if (retry.ok) {
+        return { ok: true };
+      }
+      return {
+        ok: false,
+        error:
+          retry.description || firstAttempt.description || "sendMessage failed",
+      };
+    }
+
+    return {
+      ok: false,
+      error: firstAttempt.description || "sendMessage failed",
+    };
   };
 
   try {
+    let delivery: { ok: boolean; error?: string };
     const doc = message?.document;
+
     if (doc && typeof doc.file_id === "string") {
       const fileId = doc.file_id.trim();
       const rawName =
@@ -449,54 +576,69 @@ app.post("/api/telegram-webhook", async (req, res) => {
         rawName.replace(/[\r\n/\\]/g, "_").slice(0, 120) || "notebook.ipynb";
 
       if (!TG_FILE_ID_REGEX.test(fileId)) {
-        await sendReply(
+        delivery = await sendReply(
           "Could not read that file link. Please forward the file again.",
         );
       } else if (
         typeof doc.file_size === "number" &&
         doc.file_size > MAX_TG_FILE_BYTES
       ) {
-        await sendReply(`${safeName} is larger than the 12 MB mobile limit.`);
+        delivery = await sendReply(
+          `${safeName} is larger than the 12 MB mobile limit.`,
+        );
       } else if (!SUPPORTED_TG_EXT_REGEX.test(safeName)) {
-        await sendReply(
+        delivery = await sendReply(
           "Forward a .ipynb, .py, .zip, .csv, .xlsx, .json, or .txt file to open it directly in PyPath.",
         );
       } else if (!hasHttpsButtonBase) {
-        await sendReply(
+        delivery = await sendReply(
           `Received ${safeName}, but PUBLIC_APP_URL is not configured yet.`,
         );
       } else {
         const openUrl = `${baseUrl}/?tg_file=${encodeURIComponent(fileId)}&name=${encodeURIComponent(safeName)}`;
-        await sendReply(
+        delivery = await sendReply(
           `Ready! Tap below to open ${safeName} directly in PyPath (auto-run, zero iCloud needed):`,
           "Open in PyPath",
           openUrl,
         );
       }
-      res.json({ ok: true });
+
+      res.json({
+        ok: true,
+        delivered: delivery.ok,
+        ...(delivery.error ? { telegramError: delivery.error } : {}),
+      });
       return;
     }
 
     const text = (message?.text || message?.caption || "").trim();
     if (!text) {
-      await sendReply(
+      delivery = await sendReply(
         "Send me any Python question (in English or Khmer) or forward a .ipynb / .py file to open it straight in PyPath!",
         hasHttpsButtonBase ? "Open PyPath" : undefined,
         hasHttpsButtonBase ? baseUrl : undefined,
       );
-      res.json({ ok: true });
+      res.json({
+        ok: true,
+        delivered: delivery.ok,
+        ...(delivery.error ? { telegramError: delivery.error } : {}),
+      });
       return;
     }
 
     if (/^\/(start|help)\b/i.test(text)) {
       const firstName = message?.from?.first_name?.trim();
       const greeting = firstName ? `Hi ${firstName}! ` : "Hi! ";
-      await sendReply(
+      delivery = await sendReply(
         `${greeting}Welcome to PyPath Bot.\n\n1. Forward any .ipynb, .py, .zip, or .csv file → get an instant "Open in PyPath" button (no iCloud needed).\n2. Paste a GitHub or raw .ipynb / .py link → open it in 1 tap.\n3. Ask any Python question (English or ភាសាខ្មែរ) right here!`,
         hasHttpsButtonBase ? "Open PyPath" : undefined,
         hasHttpsButtonBase ? baseUrl : undefined,
       );
-      res.json({ ok: true });
+      res.json({
+        ok: true,
+        delivered: delivery.ok,
+        ...(delivery.error ? { telegramError: delivery.error } : {}),
+      });
       return;
     }
 
@@ -507,24 +649,33 @@ app.post("/api/telegram-webhook", async (req, res) => {
       hasHttpsButtonBase
     ) {
       const importLink = `${baseUrl}/?import_url=${encodeURIComponent(urlMatch[0])}`;
-      await sendReply(
+      delivery = await sendReply(
         "Found a direct code/notebook link! Tap below to import and open it right inside PyPath:",
         "Open in PyPath",
         importLink,
       );
-      res.json({ ok: true });
+      res.json({
+        ok: true,
+        delivered: delivery.ok,
+        ...(delivery.error ? { telegramError: delivery.error } : {}),
+      });
       return;
     }
 
     const aiReply = await generateTelegramAiReply(text);
     const mentionsApp = /\b(open|pypath|app|notebook|ide|run)\b/i.test(text);
-    await sendReply(
+    delivery = await sendReply(
       aiReply,
       mentionsApp && hasHttpsButtonBase ? "Open PyPath" : undefined,
       mentionsApp && hasHttpsButtonBase ? baseUrl : undefined,
     );
-    res.json({ ok: true });
-  } catch {
+    res.json({
+      ok: true,
+      delivered: delivery.ok,
+      ...(delivery.error ? { telegramError: delivery.error } : {}),
+    });
+  } catch (err: unknown) {
+    console.error("[telegram-webhook] Unhandled error:", err);
     res.status(502).json({ ok: false });
   }
 });
@@ -708,11 +859,9 @@ app.post("/api/grade-paper", async (req, res) => {
   };
 
   if (!imageBase64 || typeof imageBase64 !== "string") {
-    res
-      .status(400)
-      .json({
-        error: "Please capture or upload a photo of your handwritten code.",
-      });
+    res.status(400).json({
+      error: "Please capture or upload a photo of your handwritten code.",
+    });
     return;
   }
 
@@ -894,12 +1043,9 @@ app.post("/api/import-notebook", async (req, res) => {
     typeof cellsSummary !== "string" ||
     cellsSummary.trim().length < 20
   ) {
-    res
-      .status(400)
-      .json({
-        error:
-          "The selected notebook has too little content to build a module.",
-      });
+    res.status(400).json({
+      error: "The selected notebook has too little content to build a module.",
+    });
     return;
   }
 
